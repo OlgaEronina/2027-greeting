@@ -18,21 +18,27 @@
 
 | Файл | Что это |
 |---|---|
-| `out/2027-greeting-1080x1920.mp4` | Основное видео: 1080 × 1920, 30 fps, 11 с, H.264 (4,9 МБ) |
-| `out/2027-greeting-480x854.gif` | GIF для мессенджеров: 480 × 854, 12 fps, 11 с (10,8 МБ) |
+| `out/2027-greeting-1080x1920.mp4` | Основное видео: 1080 × 1920, 30 fps, 11 с, H.264 (4,8 МБ) |
+| `out/2027-greeting-480x854.gif` | GIF для мессенджеров: 480 × 854, 12 fps, 11 с (10,5 МБ) |
 | `out/2027-greeting-preview.gif` | Лёгкий превью-GIF: 360 × 640, 12 fps, 11 с (2,4 МБ) |
 | `out/2027-greeting-poster.png` | Кадр-постер 1080 × 1920 (0,8 МБ; можно отправить как открытку) |
+| `out/2027-greeting-wide-1200x1080.mp4` | Широкое видео для шаблона: 1200 × 1080 (10:9), 30 fps, 11 с (3,2 МБ) |
+| `out/2027-greeting-wide-480x432.gif` | Широкий GIF для шаблона: 480 × 432, 12 fps, 11 с (5,1 МБ) |
+| `out/2027-greeting-wide-poster.png` | Постер широкой версии 1200 × 1080 (0,4 МБ) |
 | `web/` | Веб-вёрстка: самодостаточная страница для GitHub Pages (см. ниже) |
+| `web/template/` | Шаблон новогоднего поздравления (страница «видео слева — текст справа», имя `{name}`) |
 | `assets/sheep-white.svg`, `assets/sheep-black.svg` | Овечки, перерисованные в вектор из спрайта 12 × 10 |
 | `assets/tree-clean.png` | Ёлка из макета без белого фона и лишней тени |
 | `assets/tree-star.png`, `tree-warm.png`, `tree-red.png`, `tree-blue.png` | Слои огней ёлки для поочерёдного «зажигания» |
 | `assets/tree-layers.json` | Координаты огоньков (для бликов и мерцания) |
 | `assets/fonts/pressstart-cyr.woff2`, `pressstart-lat.woff2` | Press Start 2P: кириллица и латиница (OFL) |
 | `assets/source/` | Исходники из Figma: лист овечек и ёлка |
-| `build/scene.html` | Вся сцена и анимация (renderFrame(t) — детерминированный кадр по времени) |
+| `build/scene.html` | Вертикальная сцена 1080 × 1920 (renderFrame(t) — детерминированный кадр по времени) |
+| `build/scene-wide.html` | Широкая сцена 1200 × 1080 для шаблона: та же история, логотип на ёлке, перекомпонованная под 10:9 |
 | `build/render.mjs` | Покадровый рендер через headless Chrome (CDP, без зависимостей) |
 | `build/extract-assets.py` | Подготовка ассетов из исходников (Pillow + numpy) |
 | `build/make-web-scene.py` | Сборка `web/js/scene.js` из `build/scene.html` (веб-версия сцены) |
+| `web/template/art-gorka-logo.svg`, `art-gorka-mark.svg` | Логотип «Арт горка» (вектор из фирменного спрайта студии) |
 
 ## Источники
 
@@ -65,6 +71,7 @@
 - Сцена 1080 × 1920, 30 fps; овечки 240 × 200 px (спрайт 12 × 10, шаг пикселя 20 px), линия земли `y = 1712`, слоты `x = 140 / 388 / 634 / 880`.
 - Ёлка: исходник 736 × 920, масштаб 1,06 → 780 × 975 px, левый верх `(157.34, 580)`; центр звезды в сцене `(530.5, 694.5)`.
 - Цвета: ночное небо `#080B2C → #141954 → #282D8C → #4C52CA → #696FE5`, снег `#E3E0FA → #D7D4F6`, золото заголовка `#FFF7CE → #FFE585 → #FFC250 → #FF9F4A`, текст на снегу `#232877`.
+- Логотип на ёлке: пиксельная плашка «ART GORKA» 300 × 138 px в центре (left 376, top 1066), эмблема — 24 × 24 пикселя, надпись — Press Start 2P (46 px / 19 px); мягко светится, когда ёлка зажглась.
 - Шрифт: Press Start 2P 400. Размеры: «С НАСТУПАЮЩИМ» — 72 px, «2027» — 240 px, подпись — 32 px / 46 px (3 строки), «Бе-е-е!» — 34 px, «Скачать MP4» и кнопки — 8–11 px.
 
 ## Веб-версия (вёрстка)
@@ -78,7 +85,8 @@ web/
 ├── js/scene.js           # сцена из build/scene.html (собирается make-web-scene.py)
 ├── js/app.js             # запуск сцены, масштаб, плеер, повтор, звёзды и снег
 ├── assets/               # шрифты Press Start 2P, овечки, слои ёлки
-└── downloads/            # копии MP4, GIF, превью и постера из out/
+├── downloads/            # копии MP4, GIF, превью и постера из out/
+└── template/             # шаблон поздравления «видео слева — текст справа»
 ```
 
 Что есть на странице:
@@ -86,6 +94,7 @@ web/
 - **Живая сцена в «телефоне»** — та же анимация, что в видео, но в реальном времени: canvas не нужен, всё на DOM/CSS, кадр считается `renderFrame(t)`. Сцена масштабируется под ширину «экрана» (1080 × 1920 → `transform: scale()`), зацикливается каждые 11 секунд с плавным затемнением между кругами.
 - **Плеер под сценой** — кнопка «Повторить», прогресс-бар с метками (зажигание звезды на 3,15 с и появление текста на ~4,9 с) и таймер `0:00 … 0:10`.
 - **Секция «Как зажигается ёлка»** — 4 карточки-шага с пиксельными овечками (белые + чёрная) и описанием таймлайна.
+- **Ссылка на шаблон** — в шапке и подвале ведёт на `web/template/` (шаблон поздравления).
 - **Секция «Забрать с собой»** — карточки скачивания MP4 (основная), GIF, лёгкого превью и постера с реальными размерами файлов.
 - **Подвал** — слоган, стадо из четырёх овечек на снежной «подушке» (чёрная подпрыгивает), ссылка на GitHub и лицензия шрифта.
 - **Декор** — 64 мерцающие звезды и 28 падающих пиксельных снежинок в герое (генерируются в `app.js` с детерминированным seed), бегущая строка, ступенчатые снежные холмы и пиксельные переходы между секциями.
@@ -102,9 +111,25 @@ cp out/* web/downloads/                # если пересобраны вид�
 
 Скрипт `make-web-scene.py` вырезает из `scene.html` служебное (`@font-face`, `#stage`, `#fade`), меняет пути к картинкам на `assets/…`, убирает затемнение (его рисует `app.js`) и делает так, чтобы чёрная овечка подпрыгивала в финале бесконечно, а не два раза.
 
+### Шаблон поздравления (`web/template/`)
+
+Светлая страница-письмо по мотивам прошлогоднего шаблона: слева широкий контейнер (10:9), целиком заполненный видео-открыткой, справа — заголовок «{name}, с Наступающим Новым Годом!», текст поздравления, P.S. и кнопка «Подарочек от студии» (скачивает GIF). Команда, как и просили, не отрисовывается.
+
+Для контейнера отрисована отдельная широкая версия открытки 1200 × 1080 (`build/scene-wide.html` → `out/2027-greeting-wide-*`): ёлка и четыре овечки под ней, заголовок сверху, слоган внизу, на ёлке — пиксельная плашка «ART GORKA». Видео в контейнере не обрезается и не оставляет полей.
+
+- Имя подставляется вместо `{name}`: вручную в `index.html` или через адрес `?name=Алексей`.
+- Свои файлы шаблона: `index.html`, `style.css`, `template.js`, `fonts/`, `media/` (широкие MP4 1200 × 1080, постер, GIF), `art-gorka-logo.svg`, `art-gorka-mark.svg` (логотип и знак из фирменного спрайта `artgorka.ru`), `README.md`.
+- Проверено в headless Chrome: 1440 × 900, 1366 × 768, 1280 × 800, 1024 × 768 — без прокрутки и горизонтального скролла; 820 × 1180 и 390 × 844 — одна колонка. При `prefers-reduced-motion` видео не запускается автоматически и показывается кнопка «играть».
+- На GitHub Pages: `https://olgaeronina.github.io/2027-greeting/template/` (ссылки «Шаблон» в шапке и подвале основной страницы ведут сюда).
+
 ### Выложить на GitHub Pages
 
-Папка `web/` — готовая статика без сборки. В настройках репозитория: **Settings → Pages → Deploy from a branch → `main` / `/web`** — и страница будет доступна по адресу `https://olgaeronina.github.io/2027-greeting/`.
+Папка `web/` — готовая статика без сборки. Сейчас Pages раздаётся из ветки `gh-pages` (в неё выложено содержимое `web/`: `index.html`, `template/`, `assets/`, `downloads/`, `css/`, `js/`), поэтому страницы доступны по адресам:
+
+- `https://olgaeronina.github.io/2027-greeting/` — основная открытка;
+- `https://olgaeronina.github.io/2027-greeting/template/` — шаблон поздравления.
+
+Альтернатива в настройках репозитория: **Settings → Pages → Deploy from a branch → `main` / `/web`**. После правок в `web/` не забудьте обновить ветку `gh-pages` (например, `git subtree push --prefix web origin gh-pages` или пересобрать её из `web/`).
 
 ## Сборка видео
 
@@ -134,8 +159,22 @@ FF=/private/var/folders/tq/lb80q3z515x_tt_x7mmkyr1r0000gn/T/opencode/vidtools/no
 
 cp build/frames/f_0249.png out/2027-greeting-poster.png
 
-# 4. обновить файлы в веб-версии
-python3 build/make-web-scene.py && cp out/* web/downloads/
+# 4. широкая версия для шаблона (1200 × 1080, 10:9)
+cd build && node render.mjs --file=scene-wide.html --width=1200 --height=1080 --fps=30 --dur=11.0 --out=frames-wide && cd ..
+"$FF" -y -framerate 30 -i build/frames-wide/f_%04d.png -c:v libx264 -preset slow -crf 15 \
+  -pix_fmt yuv420p -profile:v high -level 4.2 -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -movflags +faststart out/2027-greeting-wide-1200x1080.mp4
+"$FF" -y -i out/2027-greeting-wide-1200x1080.mp4 -vf \
+  "fps=12,scale=480:432:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=80:stats_mode=full[p];[s1][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle" \
+  -loop 0 out/2027-greeting-wide-480x432.gif
+cp build/frames-wide/f_0249.png out/2027-greeting-wide-poster.png
+
+# 5. обновить файлы в веб-версии
+python3 build/make-web-scene.py
+cp out/2027-greeting-1080x1920.mp4 out/2027-greeting-480x854.gif out/2027-greeting-preview.gif out/2027-greeting-poster.png web/downloads/
+cp out/2027-greeting-wide-1200x1080.mp4 web/template/media/2027-greeting-wide.mp4
+cp out/2027-greeting-wide-480x432.gif web/template/media/2027-greeting-wide.gif
+cp out/2027-greeting-wide-poster.png web/template/media/2027-greeting-wide-poster.png
 ```
 
 ## Идеи для следующих версий

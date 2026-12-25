@@ -1,5 +1,5 @@
 // Покадровый рендер scene.html через headless Chrome (CDP, без внешних зависимостей)
-// Запуск: node render.mjs --fps=30 --dur=11.0 --out=frames
+// Запуск: node render.mjs --fps=30 --dur=11.0 --out=frames [--file=scene.html]
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -19,7 +19,8 @@ const DUR = Number(args.dur || 11.0);
 const OUT = resolve(args.out || resolve(__dirname, 'frames'));
 const PORT = Number(args.port || 9333);
 const CHROME = args.chrome || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const sceneUrl = pathToFileURL(resolve(__dirname, 'scene.html')).href + '?v=' + Date.now();
+const SCENE_FILE = args.file || 'scene.html';
+const sceneUrl = pathToFileURL(resolve(__dirname, SCENE_FILE)).href + '?v=' + Date.now();
 
 mkdirSync(OUT, { recursive: true });
 
