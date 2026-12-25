@@ -27,6 +27,19 @@
   #lyRed  { filter: drop-shadow(0 0 10px rgba(255,120,120,0.9)) drop-shadow(0 0 24px rgba(255,90,100,0.45)); }
   #lyBlue { filter: drop-shadow(0 0 10px rgba(130,180,255,0.9)) drop-shadow(0 0 24px rgba(100,150,255,0.45)); }
   #lyStar { filter: drop-shadow(0 0 14px rgba(255,225,140,1)) drop-shadow(0 0 38px rgba(255,200,90,0.75)) drop-shadow(0 0 70px rgba(255,190,80,0.45)); }
+
+  /* ---------- логотип Art Gorka на ёлке (пиксель-арт) ---------- */
+  #brand {
+    position: absolute; left: 376px; top: 1066px; width: 300px; height: 138px; box-sizing: border-box;
+    display: flex; align-items: center; gap: 14px; padding: 0 16px;
+    background: #141954; border: 5px solid #FFD86B;
+    box-shadow: 0 0 30px rgba(255,210,110,0.5), 6px 6px 0 rgba(8,10,44,0.45);
+  }
+  #brand svg { width: 92px; height: 92px; flex: none; display: block; }
+  #brand .t { display: flex; flex-direction: column; gap: 10px; line-height: 1; }
+  #brand b { font-weight: 400; font-size: 46px; color: #FFF7D6; letter-spacing: 0; }
+  #brand i { font-style: normal; font-weight: 400; font-size: 19px; color: #FFD86B; letter-spacing: 2px; }
+
   #rays {
     position: absolute; left: 0; top: 0; opacity: 0; mix-blend-mode: screen; pointer-events: none;
     transform-origin: 50% 50%;
@@ -133,6 +146,10 @@
     <img id="lyRed"  class="tLayer" src="assets/tree-red.png" alt="">
     <img id="lyBlue" class="tLayer" src="assets/tree-blue.png" alt="">
     <img id="lyStar" class="tLayer" src="assets/tree-star.png" alt="">
+  </div>
+  <div id="brand" aria-hidden="true">
+    <svg viewBox="0 0 24 24" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><g fill="#FFF7D6"><rect x="10" y="0" width="4" height="1"/><rect x="6" y="1" width="3" height="1"/><rect x="15" y="1" width="3" height="1"/><rect x="4" y="2" width="3" height="1"/><rect x="17" y="2" width="3" height="1"/><rect x="3" y="3" width="2" height="1"/><rect x="19" y="3" width="2" height="1"/><rect x="2" y="4" width="2" height="1"/><rect x="20" y="4" width="2" height="1"/><rect x="1" y="5" width="2" height="1"/><rect x="21" y="5" width="2" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="0" y="7" width="2" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="22" y="7" width="2" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="7" y="8" width="3" height="1"/><rect x="23" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="7" y="9" width="3" height="1"/><rect x="13" y="9" width="3" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="13" y="10" width="5" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="12" y="11" width="7" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="11" y="12" width="9" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="0" y="13" width="1" height="1"/><rect x="10" y="13" width="11" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="0" y="14" width="1" height="1"/><rect x="5" y="14" width="2" height="1"/><rect x="9" y="14" width="13" height="1"/><rect x="23" y="14" width="1" height="1"/><rect x="1" y="15" width="1" height="1"/><rect x="5" y="15" width="18" height="1"/><rect x="1" y="16" width="2" height="1"/><rect x="4" y="16" width="19" height="1"/><rect x="2" y="17" width="21" height="1"/><rect x="2" y="18" width="20" height="1"/><rect x="3" y="19" width="18" height="1"/><rect x="4" y="20" width="16" height="1"/><rect x="5" y="21" width="14" height="1"/><rect x="6" y="22" width="12" height="1"/><rect x="9" y="23" width="6" height="1"/></g></svg>
+    <div class="t"><b>ART</b><i>GORKA</i></div>
   </div>
   <svg id="rays" width="340" height="340" viewBox="-170 -170 340 340" xmlns="http://www.w3.org/2000/svg">
     <g fill="#FFF1B8">
@@ -256,6 +273,7 @@
       const lyWarm = document.getElementById('lyWarm'), lyRed = document.getElementById('lyRed'),
             lyBlue = document.getElementById('lyBlue'), lyStar = document.getElementById('lyStar');
       const treeGlow = document.getElementById('treeGlow');
+      const brandEl = document.getElementById('brand');
       const rays = document.getElementById('rays');
       rays.style.left = (STAR.x - 170) + 'px'; rays.style.top = (STAR.y - 170) + 'px';
       const starFlash = document.getElementById('starFlash');
@@ -527,6 +545,11 @@
         treeGlow.style.opacity = (full * (0.62 + 0.22 * pulse)).toFixed(3);
         const starPulse = 0.5 + 0.5 * Math.sin(2 * Math.PI * 0.62 * (t - T_DA));
         rays.style.opacity = (aStar * (0.42 + 0.30 * starPulse)).toFixed(3);
+        // логотип на ёлке: мягко светится, когда ёлка зажглась
+        if (brandEl) {
+          const bg = 8 + 30 * full + 8 * pulse;
+          brandEl.style.boxShadow = '0 0 ' + bg.toFixed(1) + 'px rgba(255,210,110,' + (0.28 + 0.34 * full + 0.06 * pulse).toFixed(3) + '), 6px 6px 0 rgba(8,10,44,0.45)';
+        }
         const rs = (0.84 + 0.09 * starPulse + 0.24 * (1 - smooth(T_DA, T_DA + 0.45, t)) * (t >= T_DA ? 1 : 0));
         rays.style.transform = 'scale(' + rs.toFixed(3) + ')';
         // вспышка в момент зажжения звезды

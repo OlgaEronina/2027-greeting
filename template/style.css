@@ -1,0 +1,379 @@
+/* ==========================================================================
+   Шаблон новогоднего поздравления «Арт горка» · 2027
+   Слева — открытка с овечками (видео), справа — текст поздравления.
+   Шрифт: Press Start 2P (OFL). Светлая тема, как в прошлогоднем шаблоне.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('fonts/pressstart-cyr.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('fonts/pressstart-lat.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #F4F5F9;
+  --ink: #1E2358;
+  --head: #5B61EB;
+  --body: #5D6378;
+  --muted: #A9ADE4;
+  --violet: #6469F2;
+  --card: #FFFFFF;
+  --radius: 32px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Press Start 2P', ui-monospace, 'Courier New', monospace;
+  font-weight: 400;
+  color: var(--body);
+  background:
+    radial-gradient(900px 620px at 88% -12%, #E9E9FF 0%, rgba(233, 233, 255, 0) 62%),
+    radial-gradient(820px 620px at -8% 112%, #ECEBFF 0%, rgba(236, 235, 255, 0) 62%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--head);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+[hidden] { display: none !important; }
+
+/* --------------------------------------------------------------------------
+   Фон: редкие пиксельные снежинки
+   -------------------------------------------------------------------------- */
+.snowfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Каркас страницы
+   -------------------------------------------------------------------------- */
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(1330px, 100% - 72px);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 22px 0 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   Шапка
+   -------------------------------------------------------------------------- */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(16px, 2.4vh, 26px);
+}
+
+.brand { display: inline-flex; text-decoration: none; }
+.brand img { display: block; width: auto; height: 34px; }
+
+.top__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--head);
+  font-size: 10px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(34, 38, 110, .08);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.top__link:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(34, 38, 110, .13); }
+
+.ico { width: 11px; height: 11px; flex: none; display: block; }
+
+/* --------------------------------------------------------------------------
+   Сетка: медиа слева (пошире), текст справа
+   -------------------------------------------------------------------------- */
+.greeting {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.82fr);
+  gap: clamp(34px, 4.4vw, 70px);
+  align-items: center;
+  padding: 4px 0 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Левая колонка: контейнер с открыткой
+   -------------------------------------------------------------------------- */
+.media-wrap {
+  position: relative;
+  min-width: 0;
+  animation: rise .7s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 10 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0B0E36;
+  box-shadow:
+    0 30px 60px -26px rgba(22, 26, 96, .55),
+    0 10px 26px -14px rgba(22, 26, 96, .22);
+}
+
+/* видео-открытка 1200 × 1080 (10:9) заполняет контейнер целиком */
+.media__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0B0E36;
+}
+
+.media__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #FFFDF6;
+  color: #1A1E63;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 rgba(10, 12, 50, .55), 0 0 0 4px rgba(26, 30, 99, .9);
+  transition: transform .15s ease;
+}
+.media__play:hover { transform: translate(-50%, -50%) scale(1.06); }
+.media__play svg { width: 26px; height: 26px; margin-left: 3px; display: block; }
+
+/* чип «→ 2027» поверх правого верхнего угла */
+.chip-year {
+  position: absolute;
+  top: -16px;
+  right: -10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 19px 13px 16px;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--head);
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 1px;
+  box-shadow: 0 10px 24px rgba(34, 38, 110, .15);
+}
+.chip-year .ico { width: 13px; height: 13px; }
+
+/* круглая плашка с знаком студии у нижнего левого угла */
+.badge-mark {
+  position: absolute;
+  left: 26px;
+  bottom: -22px;
+  z-index: 2;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(34, 38, 110, .16);
+}
+.badge-mark img { display: block; width: 40px; height: 40px; }
+
+/* --------------------------------------------------------------------------
+   Правая колонка: письмо
+   -------------------------------------------------------------------------- */
+.letter {
+  min-width: 0;
+  padding-top: 8px;
+  animation: rise .7s .08s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.letter__title {
+  margin: 0 0 clamp(16px, 2vh, 22px);
+  font-weight: 400;
+  font-size: clamp(19px, 1.86vw, 26px);
+  line-height: 1.6;
+  color: var(--head);
+  overflow-wrap: anywhere;
+}
+
+.letter__body {
+  font-size: clamp(10px, 0.8vw, 11px);
+  line-height: 2.02;
+  color: var(--body);
+}
+
+.letter__body p { margin: 0 0 1.4em; }
+
+.letter__sign { color: #4C5270; }
+
+.letter__ps { color: var(--muted); }
+
+.letter__foot { margin-top: clamp(16px, 2vh, 22px); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 999px;
+  background: var(--violet);
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 12px 24px -6px rgba(100, 105, 242, .48), 0 2px 0 rgba(255, 255, 255, .25) inset;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:hover {
+  background: #565BEA;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -6px rgba(100, 105, 242, .52);
+}
+.btn:active { transform: translateY(0); }
+.btn .ico { width: 12px; height: 12px; }
+
+/* --------------------------------------------------------------------------
+   Подвал
+   -------------------------------------------------------------------------- */
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 8px;
+  line-height: 1.7;
+  color: #9BA0BE;
+}
+
+/* --------------------------------------------------------------------------
+   Появление при загрузке
+   -------------------------------------------------------------------------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Адаптив
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .page { width: min(1100px, 100% - 56px); }
+  .greeting { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.86fr); gap: clamp(30px, 3.6vw, 48px); }
+  .letter__title { font-size: clamp(19px, 2vw, 25px); }
+  .letter__body { font-size: clamp(10px, 0.92vw, 11px); }
+}
+
+/* невысокие экраны ноутбуков: чуть плотнее, чтобы всё уместилось без прокрутки */
+@media (min-width: 901px) and (max-height: 830px) {
+  .page { padding: 14px 0 8px; }
+  .top { margin-bottom: 12px; }
+  .greeting { padding: 2px 0 8px; }
+  .greeting { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr); }
+  .letter__title { font-size: clamp(17px, 1.72vw, 23px); line-height: 1.55; margin-bottom: 14px; }
+  .letter__body { line-height: 1.95; }
+  .letter__body p { margin-bottom: 1.15em; }
+  .letter__foot { margin-top: 12px; }
+  .foot { padding-top: 8px; }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .page { padding: 16px 0 10px; }
+  .top { margin-bottom: 14px; }
+  .greeting { padding-bottom: 10px; }
+  .letter__title { font-size: clamp(18px, 1.9vw, 22px); line-height: 1.55; margin-bottom: 14px; }
+  .letter__body { font-size: 10px; line-height: 1.95; }
+  .letter__body p { margin-bottom: 1.2em; }
+  .letter__foot { margin-top: 12px; }
+  .foot { padding-top: 10px; }
+}
+
+@media (max-width: 900px) {
+  .page { width: min(680px, 100% - 40px); padding-top: 22px; }
+  .greeting { grid-template-columns: 1fr; gap: 34px; padding-bottom: 26px; }
+  .media-wrap { max-width: 620px; width: 100%; margin: 0 auto; }
+  .letter { max-width: 620px; width: 100%; margin: 0 auto; padding-top: 0; }
+  .letter__title { font-size: clamp(20px, 4.6vw, 27px); }
+  .letter__body { font-size: clamp(10px, 2.3vw, 11.5px); }
+  .foot { max-width: 620px; margin-left: auto; margin-right: auto; width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .page { width: calc(100% - 32px); padding: 18px 0 16px; }
+  .top { margin-bottom: 24px; }
+  .brand img { height: 26px; }
+  .top__link { padding: 9px 12px; font-size: 8px; gap: 7px; }
+  .top__link .ico { width: 9px; height: 9px; }
+  .greeting { gap: 28px; }
+  .media { border-radius: 26px; }
+  .chip-year { top: -13px; right: -4px; padding: 10px 14px; font-size: 12px; border-radius: 13px; }
+  .badge-mark { width: 52px; height: 52px; left: 18px; bottom: -18px; }
+  .badge-mark img { width: 32px; height: 32px; }
+  .letter__title { font-size: clamp(18px, 5.3vw, 24px); line-height: 1.68; margin-bottom: 20px; }
+  .letter__body { font-size: 10px; line-height: 2.15; }
+  .btn { font-size: 10px; padding: 14px 20px; }
+  .foot { font-size: 7px; justify-content: center; text-align: center; }
+}
+
+/* --------------------------------------------------------------------------
+   Доступность и печать
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+@media print {
+  body { background: #FFFFFF; }
+  .snowfield, .top__link, .media__play { display: none !important; }
+  .page { width: 100%; min-height: 0; padding: 0; }
+  .greeting { grid-template-columns: 1.2fr 1fr; gap: 24px; }
+  .media { box-shadow: none; }
+  .media__video { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .btn { box-shadow: none; }
+}
