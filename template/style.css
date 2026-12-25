@@ -64,11 +64,7 @@ body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
   font-weight: 400;
   color: var(--body);
-  background:
-    radial-gradient(1100px 720px at 84% -10%, rgba(96, 102, 255, .34) 0%, rgba(96, 102, 255, 0) 62%),
-    radial-gradient(900px 620px at 0% 4%, rgba(255, 216, 107, .07) 0%, rgba(255, 216, 107, 0) 56%),
-    linear-gradient(180deg, #070A2A 0%, #0A0D34 36%, #0F1445 68%, #131855 100%);
-  background-attachment: fixed;
+  background: #060925;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -85,26 +81,47 @@ a { color: inherit; }
 [hidden] { display: none !important; }
 
 /* --------------------------------------------------------------------------
-   Фон: звёзды и пиксельные горы
+   Фон: как в герое основной открытки — ночное небо, звёзды, снег и холмы
    -------------------------------------------------------------------------- */
-.snowfield {
+.bg {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
+  background:
+    radial-gradient(820px 520px at 78% 14%, rgba(255, 216, 107, .10), transparent 68%),
+    radial-gradient(720px 520px at 6% 32%, rgba(105, 111, 229, .30), transparent 72%),
+    linear-gradient(180deg, #060925 0%, #0C1140 30%, #232880 58%, #3F45B4 82%, #4F55CC 100%);
 }
-
-.mountains {
-  position: fixed;
+.bg__sky, .bg__flakes { position: absolute; inset: 0; overflow: hidden; }
+.bg__hills {
+  position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: -2px;
   width: 100%;
-  height: clamp(300px, 62vh, 640px);
-  z-index: 0;
-  pointer-events: none;
+  height: clamp(110px, 12vw, 172px);
+  display: block;
+}
+
+/* звёзды и падающий пиксельный снег — те же классы и анимации, что на главной */
+.star { position: absolute; background: #fff; animation: starTw var(--dur, 2.4s) steps(2, end) var(--d, 0s) infinite alternate; }
+.star--plus { background: none; }
+.star--plus svg { display: block; width: 100%; height: 100%; animation: starPulse var(--dur, 2.4s) ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes starTw { from { opacity: .2; } to { opacity: 1; } }
+@keyframes starPulse { from { opacity: .35; transform: scale(.82); } to { opacity: 1; transform: scale(1.08); } }
+
+.flake {
+  position: absolute; top: -24px; left: var(--x, 50%);
+  width: var(--s, 6px); height: var(--s, 6px);
+  background: #fff; opacity: var(--o, .7);
+  animation: fall var(--dur, 16s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+@keyframes fall {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(var(--drift, 20px), 118vh, 0); }
 }
 
 /* --------------------------------------------------------------------------
@@ -233,15 +250,31 @@ a { color: inherit; }
   letter-spacing: 1px;
   box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
 }
-.chip-year .ico { width: 13px; height: 13px; }
+.chip-year .ico--sparkler { width: 18px; height: 18px; }
 
 /* --------------------------------------------------------------------------
    Правая колонка: письмо
    -------------------------------------------------------------------------- */
 .letter {
+  position: relative;
+  z-index: 0;
   min-width: 0;
   padding-top: 6px;
   animation: rise .7s .08s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+/* мягкое тёмное облако позади текста: звёзды и снег не мешают читать письмо */
+.letter::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  top: -30px;
+  bottom: -30px;
+  z-index: -1;
+  background: radial-gradient(62% 58% at 50% 50%, rgba(6, 9, 37, .84) 0%, rgba(6, 9, 37, .64) 52%, rgba(6, 9, 37, 0) 100%);
+  filter: blur(16px);
+  pointer-events: none;
 }
 
 .letter__title {
@@ -266,6 +299,7 @@ a { color: inherit; }
   line-height: 1.62;
   letter-spacing: 0.002em;
   color: var(--body);
+  text-shadow: 0 1px 10px rgba(6, 9, 37, .65);
 }
 
 .letter__body p { margin: 0 0 1.05em; }
@@ -319,7 +353,7 @@ a { color: inherit; }
   font-family: 'Press Start 2P', ui-monospace, monospace;
   font-size: 8px;
   line-height: 1.8;
-  color: #8B90CE;
+  color: #232877;
 }
 
 /* --------------------------------------------------------------------------
@@ -365,27 +399,29 @@ a { color: inherit; }
 
 @media (max-width: 900px) {
   .page { width: min(680px, 100% - 40px); padding-top: 20px; }
-  .mountains { height: clamp(280px, 46vh, 460px); }
   .greeting { grid-template-columns: 1fr; gap: 32px; padding-bottom: 26px; }
   .media-wrap { max-width: 620px; width: 100%; margin: 0 auto; }
   .letter { max-width: 620px; width: 100%; margin: 0 auto; padding-top: 0; }
   .letter__title { font-size: clamp(20px, 4.6vw, 27px); }
   .letter__body { font-size: clamp(14px, 2.6vw, 16px); }
-  .foot { max-width: 620px; margin-left: auto; margin-right: auto; width: 100%; }
+  .bg__hills { height: clamp(130px, 20vw, 172px); }
+  .foot { max-width: 620px; margin-left: auto; margin-right: auto; width: 100%; justify-content: center; text-align: center; }
+  .foot span:last-child { display: none; }
 }
 
 @media (max-width: 560px) {
-  .page { width: calc(100% - 32px); padding: 18px 0 16px; }
+  .page { width: calc(100% - 32px); padding: 18px 0 12px; }
+  .bg__hills { height: 140px; }
   .top { margin-bottom: 22px; }
   .brand img { height: 28px; }
-  .mountains { height: clamp(240px, 38vh, 360px); }
   .greeting { gap: 26px; }
   .media { border-radius: 26px; }
   .chip-year { top: -13px; right: -4px; padding: 10px 14px; font-size: 12px; border-radius: 13px; }
   .letter__title { font-size: clamp(18px, 5.3vw, 24px); line-height: 1.68; margin-bottom: 18px; }
   .letter__body { font-size: 14px; line-height: 1.6; }
   .btn { font-size: 13px; padding: 14px 20px; }
-  .foot { font-size: 7px; justify-content: center; text-align: center; }
+  .foot { font-size: 7px; line-height: 1.4; justify-content: center; text-align: center; }
+  .bg__flakes { display: none; }
 }
 
 /* --------------------------------------------------------------------------
@@ -401,7 +437,7 @@ a { color: inherit; }
 
 @media print {
   body { background: #FFFFFF; color: #333333; }
-  .snowfield, .mountains, .media__play, .media-wrap::before { display: none !important; }
+  .bg, .media__play, .media-wrap::before { display: none !important; }
   .page { width: 100%; min-height: 0; padding: 0; }
   .greeting { grid-template-columns: 1.2fr 1fr; gap: 24px; }
   .media { box-shadow: none; }
