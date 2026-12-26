@@ -4,6 +4,28 @@
 
 Все надписи набраны пиксельным шрифтом **Press Start 2P** (кириллица + латиница, лицензия OFL).
 
+## Тёплый вариант (второй стиль)
+
+Отдельная 11-секундная версия той же открытки — по референсу с Pinterest (стоп-моушн в духе Shaun the Sheep): персиково-кремовый фон, много воздуха сверху и четыре овечки в ряд внизу. Три белые овечки — в колпаках Санты, чёрная овечка-герой — с зелёными оленьими рогами и красным ободком, у правой овечки в руке карамельная трость. Овечки вбегают прыжками с двух сторон, танцуют в такт, прыгают волной и соло (герой — с оборотом), машут тростью и осыпаются конфетти; на 5-й секунде герой говорит «Бе-е-е!». Текст и слоган те же, что в основном варианте. Ёлки и снега нет — только тёплый свет, боке, пылинки и пиксельные звёздочки-«плюсики».
+
+- Заголовок: «С НАСТУПАЮЩИМ» — кремовые буквы с карамельной тенью, «2027» — красно-оранжевый градиент с кремовой обводкой и мягким свечением; слоган — тёмно-коричневый.
+- Сцена: `build/scene-warm.html`, ассеты: `build/make-warm-assets.py` → `assets/warm/` (спрайты 14 × 15 клеток по 20 px: тело 12 × 10 + 5 рядов под колпак/рога, трость 6 × 14).
+- Файлы: `out/2027-greeting-warm-1080x1920.mp4`, `out/2027-greeting-warm-480x854.gif`, `out/2027-greeting-warm-preview.gif`, `out/2027-greeting-warm-poster.png` (постер — кадр с облачком «Бе-е-е!»). Веб-версия и шаблон пока используют только основной (ночной) вариант.
+
+| Время | Что происходит |
+|---|---|
+| 0,00–0,45 | Плавное появление из тёплого крема: свет, боке, звёздочки, пылинки |
+| 0,50–1,92 | Овечки по очереди вбегают прыжками: белая №1 и чёрный герой слева, белые №3 и №4 справа (№4 после приземления разворачивается лицом к зрителю и достаёт трость) |
+| 1,95–… | Общий танец в такт: покачивание, подскок, наклон; трость покачивается в руке |
+| 3,16–4,40 | Появляются «С НАСТУПАЮЩИМ» и «2027»; на 4,36 с — вспышка, общий прыжок, залп искр и конфетти |
+| 4,46–4,98 | Появляется слоган в три строки |
+| 5,04–6,72 | Облачко «Бе-е-е!» у чёрной овечки; на 5,6 и 5,9 с — волна прыжков |
+| 6,84–7,52 | Соло героя: высокий прыжок с оборотом через спину, искры и конфетти |
+| 7,6–8,3 | Правая овечка машет тростью |
+| 8,28–8,82 | Общий высокий прыжок, конфетти-залп |
+| 9,70–10,12 | Финальный прыжок |
+| 10,42–10,95 | Плавный уход в крем — для бесшовного цикла GIF |
+
 **Текст открытки**
 
 > С НАСТУПАЮЩИМ
@@ -25,6 +47,10 @@
 | `out/2027-greeting-wide-1200x1080.mp4` | Широкое видео для шаблона: 1200 × 1080 (10:9), 30 fps, 11 с (3,2 МБ) |
 | `out/2027-greeting-wide-480x432.gif` | Широкий GIF для шаблона: 480 × 432, 12 fps, 11 с (5,1 МБ) |
 | `out/2027-greeting-wide-poster.png` | Постер широкой версии 1200 × 1080 (0,4 МБ) |
+| `out/2027-greeting-warm-1080x1920.mp4` | Тёплый вариант: 1080 × 1920, 30 fps, 11 с, H.264 (5,4 МБ) |
+| `out/2027-greeting-warm-480x854.gif` | Тёплый вариант для мессенджеров: 480 × 854, 12 fps, 11 с (9,5 МБ) |
+| `out/2027-greeting-warm-preview.gif` | Лёгкое превью тёплого варианта: 360 × 640, 12 fps, 11 с (2,8 МБ) |
+| `out/2027-greeting-warm-poster.png` | Постер тёплого варианта 1080 × 1920 (1,1 МБ) |
 | `web/` | Веб-вёрстка: самодостаточная страница для GitHub Pages (см. ниже) |
 | `web/template/` | Шаблон новогоднего поздравления (страница «видео слева — текст справа», имя `{name}`) |
 | `assets/sheep-white.svg`, `assets/sheep-black.svg` | Овечки, перерисованные в вектор из спрайта 12 × 10 |
@@ -38,6 +64,7 @@
 | `build/scene-wide.html` | Широкая сцена 1200 × 1080 для шаблона: та же история, логотип на ёлке, перекомпонованная под 10:9 |
 | `build/render.mjs` | Покадровый рендер через headless Chrome (CDP, без зависимостей) |
 | `build/extract-assets.py` | Подготовка ассетов из исходников (Pillow + numpy) |
+| `build/scene-warm.html`, `build/make-warm-assets.py` | Тёплый вариант сцены и генератор его спрайтов (`assets/warm/`: овечка в колпаке, овечка с рогами, трость) |
 | `build/make-web-scene.py` | Сборка `web/js/scene.js` из `build/scene.html` (веб-версия сцены) |
 | `web/template/art-gorka-logo.svg`, `art-gorka-mark.svg` | Логотип «Арт горка» (вектор из фирменного спрайта студии) |
 
@@ -171,6 +198,20 @@ cd build && node render.mjs --file=scene-wide.html --width=1200 --height=1080 --
   "fps=12,scale=480:432:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=80:stats_mode=full[p];[s1][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle" \
   -loop 0 out/2027-greeting-wide-480x432.gif
 cp build/frames-wide/f_0249.png out/2027-greeting-wide-poster.png
+
+# 4б. тёплый вариант (scene-warm.html, 1080 × 1920)
+python3 build/make-warm-assets.py                       # → assets/warm/*.svg (если ещё не собраны)
+cd build && node render.mjs --file=scene-warm.html --fps=30 --dur=11.0 --out=frames-warm && cd ..
+"$FF" -y -framerate 30 -i build/frames-warm/f_%04d.png -c:v libx264 -preset slow -crf 15 \
+  -pix_fmt yuv420p -profile:v high -level 4.2 -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -movflags +faststart -metadata title="С наступающим 2027! — овечки в тёплом стиле" out/2027-greeting-warm-1080x1920.mp4
+"$FF" -y -i out/2027-greeting-warm-1080x1920.mp4 -vf \
+  "fps=12,scale=480:854:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=96:stats_mode=full[p];[s1][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle" \
+  -loop 0 out/2027-greeting-warm-480x854.gif
+"$FF" -y -i out/2027-greeting-warm-1080x1920.mp4 -vf \
+  "fps=12,scale=360:640:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=64:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" \
+  -loop 0 out/2027-greeting-warm-preview.gif
+cp build/frames-warm/f_0165.png out/2027-greeting-warm-poster.png
 
 # 5. обновить файлы в веб-версии
 python3 build/make-web-scene.py
